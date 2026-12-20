@@ -211,26 +211,56 @@
     .treat-price { color: var(--pink-dark); font-size: 15px; }
     .treats-cta { text-align: center; margin-top: 40px; }
 
-    /* BANNIÈRE */
-    .banner { display: grid; grid-template-columns: 1fr 1.1fr; min-height: min(86vh, 760px); background: var(--cream); }
-    .banner-text { display: flex; flex-direction: column; justify-content: center; padding: 60px 6vw 60px max(28px, 6vw); }
-    .banner-eyebrow { color: var(--pink-dark); text-transform: uppercase; letter-spacing: 4px; font-size: 12px; margin-bottom: 22px; }
-    .banner h1 { font-size: clamp(52px, 7vw, 92px); font-weight: normal; line-height: 0.95; color: var(--text); margin-bottom: 16px; }
-    .banner-slogan { font-size: 24px; font-style: italic; color: var(--pink-dark); margin-bottom: 26px; }
-    .banner-intro { max-width: 420px; font-size: 17px; line-height: 1.8; color: var(--text-light); margin-bottom: 34px; }
-    .banner-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .banner-signature { margin-top: 42px; color: var(--pink-dark); font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 22px; font-style: italic; }
-    .banner-photo { padding: 28px 28px 28px 0; }
-    .banner-photo img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; display: block; border: 1px solid var(--border); }
+    /* BANNIÈRE · THE EDITORIAL COVER */
+    .banner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: min(82vh, 760px);
+      padding: 70px 28px;
+      overflow: hidden;
+      isolation: isolate;
+      text-align: center;
+      background: var(--cream) url("images/Aperol Spritz Cake.jpeg") center 48% / cover no-repeat;
+    }
+    .banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient( to bottom, rgba(255,250,247,0.68), rgba(255,250,247,0.54) );
+    }
+    .banner::after {
+      content: "";
+      position: absolute;
+      inset: 22px;
+      z-index: -1;
+      border: 1px solid rgba(255,250,247,0.82);
+      pointer-events: none;
+    }
+    .banner-text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: min(100%, 900px);
+      padding: 35px 20px;
+    }
+    .banner-eyebrow { color: var(--pink-dark); text-transform: uppercase; letter-spacing: 4px; font-size: 12px; margin-bottom: 24px; }
+    .banner h1 { font-size: clamp(58px, 8vw, 112px); font-weight: normal; line-height: 0.98; color: var(--text); margin-bottom: 18px; }
+    .banner-slogan { font-size: clamp(21px, 2.5vw, 28px); font-style: italic; color: var(--pink-dark); margin-bottom: 24px; }
+    .banner-intro { max-width: 540px; font-size: 17px; line-height: 1.8; color: var(--text); margin-bottom: 30px; }
+    .banner-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .banner-signature { margin-top: 34px; color: var(--pink-dark); font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 22px; font-style: italic; }
 
     @media (max-width: 850px) {
-      .banner { grid-template-columns: 1fr; min-height: 0; }
-      .banner-photo { order: -1; padding: 18px 18px 0; }
-      .banner-photo img { min-height: 0; height: auto; aspect-ratio: 4 / 5; }
-      .banner-text { padding: 36px 24px 50px; align-items: center; text-align: center; }
-      .banner-actions { justify-content: center; flex-direction: column; width: 100%; }
+      .banner { min-height: 680px; padding: 58px 22px; background-position: center; }
+      .banner::after { inset: 14px; }
+      .banner-text { padding: 28px 10px; }
+      .banner-actions { flex-direction: column; width: min(100%, 300px); }
       .banner-actions .btn { width: 100%; }
-      .banner-signature { margin-top: 32px; }
+      .banner-signature { margin-top: 30px; }
     }
 
     /* UNIVERS / CATÉGORIES / SAISON */
@@ -368,9 +398,6 @@
           <div class="banner-signature">By Tyrcianne Samira</div>
         </div>
 
-        <div class="banner-photo">
-          <img src="images/pink aperol spritz cake.jpeg" alt="Pink Aperol Spritz Inspired Cake">
-        </div>
 
       </div>
 
