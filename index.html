@@ -53,7 +53,7 @@
     @keyframes pageFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .page-inner { max-width: 1200px; margin: auto; padding: 80px 28px; }
 
-    /* HERO */
+    /* HERO (ancien, conservé) */
     .hero { min-height: calc(100vh - 78px); display: flex; align-items: center; justify-content: center; text-align: center; padding: 70px 25px; position: relative; overflow: hidden; background: radial-gradient(circle at 20% 20%, rgba(252, 232, 239, 0.7), transparent 30%), radial-gradient(circle at 80% 70%, rgba(255, 243, 247, 0.9), transparent 35%), var(--cream); }
     .hero::before, .hero::after { content: "♡"; position: absolute; color: rgba(216, 138, 165, 0.16); font-size: 150px; pointer-events: none; }
     .hero::before { left: -25px; top: 80px; transform: rotate(-15deg); }
@@ -211,12 +211,27 @@
     .treat-price { color: var(--pink-dark); font-size: 15px; }
     .treats-cta { text-align: center; margin-top: 40px; }
 
-    /* BANNIÈRE AVEC PHOTO */
-    .hero.hero-banner { background: linear-gradient(180deg, rgba(74,59,59,0.12) 0%, rgba(74,59,59,0.58) 100%), url("images/pink aperol spritz cake.jpeg") center / cover no-repeat; }
-    .hero.hero-banner::before, .hero.hero-banner::after { content: none; }
-    .hero-banner .hero-eyebrow, .hero-banner h1, .hero-banner .hero-slogan, .hero-banner .hero-tagline, .hero-banner .creator-signature { color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,0.35); }
-    .hero-banner .btn-outline { color: #fff; border-color: #fff; }
-    .hero-banner .btn-outline:hover { background: rgba(255,255,255,0.18); }
+    /* BANNIÈRE */
+    .banner { display: grid; grid-template-columns: 1fr 1.1fr; min-height: min(86vh, 760px); background: var(--cream); }
+    .banner-text { display: flex; flex-direction: column; justify-content: center; padding: 60px 6vw 60px max(28px, 6vw); }
+    .banner-eyebrow { color: var(--pink-dark); text-transform: uppercase; letter-spacing: 4px; font-size: 12px; margin-bottom: 22px; }
+    .banner h1 { font-size: clamp(52px, 7vw, 92px); font-weight: normal; line-height: 0.95; color: var(--text); margin-bottom: 16px; }
+    .banner-slogan { font-size: 24px; font-style: italic; color: var(--pink-dark); margin-bottom: 26px; }
+    .banner-intro { max-width: 420px; font-size: 17px; line-height: 1.8; color: var(--text-light); margin-bottom: 34px; }
+    .banner-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .banner-signature { margin-top: 42px; color: var(--pink-dark); font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 22px; font-style: italic; }
+    .banner-photo { padding: 28px 28px 28px 0; }
+    .banner-photo img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; display: block; border: 1px solid var(--border); }
+
+    @media (max-width: 850px) {
+      .banner { grid-template-columns: 1fr; min-height: 0; }
+      .banner-photo { order: -1; padding: 18px 18px 0; }
+      .banner-photo img { min-height: 0; height: auto; aspect-ratio: 4 / 5; }
+      .banner-text { padding: 36px 24px 50px; align-items: center; text-align: center; }
+      .banner-actions { justify-content: center; flex-direction: column; width: 100%; }
+      .banner-actions .btn { width: 100%; }
+      .banner-signature { margin-top: 32px; }
+    }
 
     /* UNIVERS / CATÉGORIES / SAISON */
     .universe { max-width: 900px; margin: auto; padding: 20px 28px 60px; text-align: center; }
@@ -227,9 +242,6 @@
     .season-banner { max-width: 1000px; margin: 0 auto 80px; background: var(--pink-soft); border: 1px solid var(--border); padding: 50px 28px; text-align: center; }
     .season-banner h2 { font-weight: normal; font-size: 40px; color: var(--pink-dark); margin-bottom: 14px; }
     .season-banner p { color: var(--text-light); font-size: 17px; line-height: 1.7; margin-bottom: 24px; }
-
-    /* PHOTO DANS UNE FICHE PRODUIT */
-    .product-image { width: calc(100% + 54px); margin: -27px -27px 20px; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--pink-light); }
 
     /* CONDITIONS DE COMMANDE */
     .order-terms { background: var(--white); border: 1px solid var(--border); padding: 14px 16px; margin-bottom: 14px; font-size: 13px; line-height: 1.6; color: var(--text-light); }
@@ -339,30 +351,25 @@
 
     <section class="page active" id="home">
 
-      <div class="hero hero-banner">
+      <div class="banner">
 
-        <div class="hero-content">
-
-          <div class="hero-eyebrow">Bienvenue chez</div>
-
+        <div class="banner-text">
+          <div class="banner-eyebrow">Heavenly Pastries · Abidjan</div>
           <h1>Sweet Tyrcy</h1>
-
-          <div class="hero-slogan">Heavenly Pastries</div>
-
-          <div class="hero-tagline">Taste a slice of paradise</div>
-
-          <p class="hero-intro" style="color:#fff;">
+          <div class="banner-slogan">Taste a slice of paradise</div>
+          <p class="banner-intro">
             Des pâtisseries faites maison avec amour, un soupçon de paradis à chaque bouchée.
           </p>
-
-          <div class="hero-actions">
+          <div class="banner-actions">
             <button class="btn btn-primary" onclick="showPage('creations')">Nos créations</button>
             <button class="btn btn-outline" onclick="showPage('gallery')">A Little Taste</button>
             <button class="btn btn-primary" onclick="openCart()">Commander</button>
           </div>
+          <div class="banner-signature">By Tyrcianne Samira</div>
+        </div>
 
-          <div class="creator-signature">By Tyrcianne Samira</div>
-
+        <div class="banner-photo">
+          <img src="images/pink aperol spritz cake.jpeg" alt="Pink Aperol Spritz Inspired Cake">
         </div>
 
       </div>
@@ -552,7 +559,6 @@
             <!-- MOUSSES AU CHOCOLAT -->
 
             <article class="product-card">
-              <img class="product-image" src="images/Mousse au chocolat.jpeg" alt="Mousse au chocolat" loading="lazy">
               <h3>Mousses au chocolat</h3>
               <p class="product-description">
                 Une mousse au chocolat onctueuse et aérienne, en pot individuel.
@@ -573,7 +579,6 @@
             <!-- BOX DE BROWNIES CLASSIQUES -->
 
             <article class="product-card">
-              <img class="product-image" src="images/Brownies.jpeg" alt="Brownies" loading="lazy">
               <h3>Box de brownies classiques</h3>
               <p class="product-description">
                 De délicieux brownies fondants et chocolatés, préparés
@@ -1144,21 +1149,22 @@
           <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/tarte mangue.jpeg" alt="Tarte Mangue" class="gallery-image"></div><div class="gallery-caption">Tarte Mangue</div></div>
 
           <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/Cookies Nutella.jpeg" alt="Cookies Nutella" class="gallery-image"></div><div class="gallery-caption">Cookies Nutella</div></div>
+          <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/mousses au chocolat.jpeg" alt="Mousses au chocolat" class="gallery-image"></div><div class="gallery-caption">Mousses au chocolat</div></div>
           <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/fondant.jpeg" alt="Fondant au Chocolat" class="gallery-image"></div><div class="gallery-caption">Fondant au Chocolat</div></div>
-          <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/trileçe1.jpeg" alt="Trileçe" class="gallery-image"></div><div class="gallery-caption">Trileçe</div></div>
 
+          <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/trileçe1.jpeg" alt="Trileçe" class="gallery-image"></div><div class="gallery-caption">Trileçe</div></div>
           <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/xo bento.jpeg" alt="XO Bento Cake" class="gallery-image"></div><div class="gallery-caption">XO Bento Cake</div></div>
           <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/rose crêpe.jpeg" alt="Flower Sweet Box" class="gallery-image"></div><div class="gallery-caption">Flower Sweet Box</div></div>
-          <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/lily bento.jpeg" alt="Lily Bento Cake" class="gallery-image"></div><div class="gallery-caption">Lily Bento Cake</div></div>
 
+          <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/lily bento.jpeg" alt="Lily Bento Cake" class="gallery-image"></div><div class="gallery-caption">Lily Bento Cake</div></div>
           <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/Cake Marbré.jpeg" alt="Cake Marbré" class="gallery-image"></div><div class="gallery-caption">Cake Marbré</div></div>
           <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/Aperol Spritz cake.jpeg" alt="Pink Aperol Spritz Inspired Cake" class="gallery-image"></div><div class="gallery-caption">Pink Aperol Spritz Inspired Cake</div></div>
-          <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/Cookies.jpeg" alt="Cookies" class="gallery-image"></div><div class="gallery-caption">Cookies</div></div>
 
+          <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/Cookies.jpeg" alt="Cookies" class="gallery-image"></div><div class="gallery-caption">Cookies</div></div>
           <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/crêpe salée.jpeg" alt="Crêpes Salées" class="gallery-image"></div><div class="gallery-caption">Crêpes Salées</div></div>
           <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/nutella roll 2.jpeg" alt="Nutella Roll" class="gallery-image"></div><div class="gallery-caption">Nutella Roll</div></div>
-          <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/box fondant.jpeg" alt="Box de Fondants" class="gallery-image"></div><div class="gallery-caption">Box de Fondants</div></div>
 
+          <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/box fondant.jpeg" alt="Box de Fondants" class="gallery-image"></div><div class="gallery-caption">Box de Fondants</div></div>
           <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/tarte pomme.jpeg" alt="Tarte Pomme" class="gallery-image"></div><div class="gallery-caption">Tarte Pomme</div></div>
           <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/trileçe2.jpeg" alt="Trileçe" class="gallery-image"></div><div class="gallery-caption">Trileçe</div></div>
 
@@ -1174,18 +1180,17 @@
           <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/crêpe salée 2.jpeg" alt="Crêpes Salées" class="gallery-image"></div><div class="gallery-caption">Crêpes Salées</div></div>
           <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/Apple Pie.jpeg" alt="Apple Pie" class="gallery-image"></div><div class="gallery-caption">Apple Pie</div></div>
 
+          <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/Brownies.jpeg" alt="Brownies" class="gallery-image"></div><div class="gallery-caption">Brownies</div></div>
           <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/trileçe3.jpeg" alt="Trileçe" class="gallery-image"></div><div class="gallery-caption">Trileçe</div></div>
           <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/Part de Cake .jpeg" alt="Part de Cake" class="gallery-image"></div><div class="gallery-caption">Part de Cake</div></div>
-          <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/fondant3.jpeg" alt="Fondant au Chocolat" class="gallery-image"></div><div class="gallery-caption">Fondant au Chocolat</div></div>
 
+          <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/fondant3.jpeg" alt="Fondant au Chocolat" class="gallery-image"></div><div class="gallery-caption">Fondant au Chocolat</div></div>
           <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/Aperol cake.jpeg" alt="Aperol Spritz Cake" class="gallery-image"></div><div class="gallery-caption">Aperol Spritz Cake</div></div>
           <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/nutella bento.jpeg" alt="Nutella Bento Cake" class="gallery-image"></div><div class="gallery-caption">Nutella Bento Cake</div></div>
-          <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/rose crêpe 2.jpeg" alt="Flower Sweet Box" class="gallery-image"></div><div class="gallery-caption">Flower Sweet Box</div></div>
 
-          <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/Box mix2.jpeg" alt="Assortiment Mix" class="gallery-image"></div><div class="gallery-caption">Assortiment Mix</div></div>
-          <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/mousses au chocolat.jpeg" alt="Mousses au chocolat" class="gallery-image"></div><div class="gallery-caption">Mousses au chocolat</div></div>
           <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/Mousse au chocolat.jpeg" alt="Mousse au chocolat" class="gallery-image"></div><div class="gallery-caption">Mousse au chocolat</div></div>
-          <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/Brownies.jpeg" alt="Brownies" class="gallery-image"></div><div class="gallery-caption">Brownies</div></div>
+          <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/rose crêpe 2.jpeg" alt="Flower Sweet Box" class="gallery-image"></div><div class="gallery-caption">Flower Sweet Box</div></div>
+          <div class="gallery-card"><div class="gallery-image-wrap"><img src="images/Box mix2.jpeg" alt="Assortiment Mix" class="gallery-image"></div><div class="gallery-caption">Assortiment Mix</div></div>
 
         </div>
 
